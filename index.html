@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Keyza Vexia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #4361ee;
+            --dark-blue: #1e40af;
+            --light-blue: #e0f7fa;
+            --purple: #7209b7;
+            --light-purple: #c77dff;
+            --accent: #f72585;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #2b2d42;
+            --gradient-blue: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-purple: linear-gradient(135deg, #7209b7 0%, #560bad 100%);
+            --gradient-blue-purple: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            --gradient-bg: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 50%, #90caf9 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Image - lingkaran dengan bingkai gradient animasi */
+        .hero-image {
+            position: absolute;
+            top: 50%;
+            right: 50px;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid transparent;
+            background: conic-gradient(from 0deg, #4361ee, #7209b7, #f72585, #4361ee);
+            animation: rotateBorder 6s linear infinite, floatHero 4s ease-in-out infinite;
+            box-shadow: var(--shadow);
+            z-index: 2;
+            padding: 5px; /* agar bingkai terlihat */
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        /* Floating + subtle rotate */
+        @keyframes floatHero {
+            0% { transform: translateY(-50%) translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-50%) translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(-50%) translateY(-15px) rotate(-1deg); }
+            75% { transform: translateY(-50%) translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(-50%) translateY(0px) rotate(0deg); }
+        }
+
+        /* Rotate gradient border */
+        @keyframes rotateBorder {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* Hover animasi lebih dramatis */
+        .hero-image:hover img {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(40px) rotateX(10deg);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(224, 247, 250, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            background: var(--gradient-blue-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-blue-purple);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 80%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: linear-gradient(120deg, rgba(187, 222, 251, 0.7) 0%, rgba(144, 202, 249, 0.5) 100%);
+            border-bottom-left-radius: 50% 20%;
+            border-bottom-right-radius: 50% 20%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            animation: fadeIn 1s ease;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-blue-purple);
+            border-radius: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+            animation: fadeIn 1.5s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--gradient-blue-purple);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            animation: fadeIn 2s ease;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-blue-purple);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            transition: all;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 0.4;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.5s ease;
+            border: 5px solid var(--white);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.03) rotate(2deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 50%, #64b5f6 100%);
+            border-top-left-radius: 50% 20%;
+            border-top-right-radius: 50% 20%;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-info p {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .project-tags span {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .project-tags span:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-category h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tag:hover {
+            background: var(--gradient-blue-purple);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-blue-purple);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Text animation */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            background-size: 200% auto;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .hero-image {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin: 0 auto 30px;
+                width: 150px;
+                height: 150px;
+            }
+            
+            @keyframes floatHero {
+                0% { transform: translateY(0px) rotate(0deg); }
+                25% { transform: translateY(-10px) rotate(1deg); }
+                50% { transform: translateY(-15px) rotate(-1deg); }
+                75% { transform: translateY(-10px) rotate(1deg); }
+                100% { transform: translateY(0px) rotate(0deg); }
+            }
+            
+            @keyframes rotateBorder {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><i class="fas fa-code"></i>Portofolio</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#skills">Keahlian</a></li>
+                    <li><a href="#footer">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-image">
+                <img src="WhatsApp Image 2025-09-09 at 19.56.39_df7a1d3f.jpg" alt="Keyza">
+            </div>
+
+            <div class="hero-content">
+                <h1>Hai, Saya <span class="text-gradient">Keyza Vexia</span></h1>
+                <p>Saya adalah pelajar Rekayasa Perangkat Lunak SMK yang berfokus mengubah logika menjadi solusi. Saya di sini untuk membangun aplikasi dan mengembangkan inovasi digital.</p>
+                <a href="#projects" class="btn">Lihat Proyek Saya <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Saya</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Membangun Pengalaman Digital yang Berkesan</h3>
+                    <p>Saya pelajar SMK NEGRI 8 MALANG dengan jurusan Rekayasa Perangkat Lunak .Saya fokus menciptakan solusi digital yang menggabungkan estetika visual dengan pengalaman pengguna optimal. Terampil dalam HTML, CSS, JavaScript, dan Bootstrap, saya percaya kolaborasi antara desain UI/UX dan development adalah kunci kesuksesan produk digital.</p>
+                </div>
+                <div class="about-image">
+                    <img src="foto smk.jpg" alt="Keyza">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Proyek Terbaru</h2>
+            </div>
+            <div class="projects-grid">
+                <!-- Proyek 1 -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="Screenshot 2025-10-28 105300.png">
+                    </div>
+                    <div class="project-info">
+                        <h3>Website Sekolah</h3>
+                        <p>Platform informasi sekolah dengan sistem manajemen konten, galeri foto, dan portal berita untuk siswa dan orang tua.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="https://keyzavexiaunzila9-sketch.github.io/web-sekolah-SMPN-3-SINGOSARI/" class="btn">Kunjungi Proyek</a>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="1.png">
+                    </div>
+                    <div class="project-info">
+                        <h3>UI/UX MoodCook App</h3>
+                        <p>Tampilan aplikasi resep makanan untuk mempermudah memilih resep sesuai mood kalian!</p>
+                        <div class="project-tags">
+                            <span>Canva</span>
+                        </div>
+                        <a href="https://www.behance.net/gallery/235393919/UI-UX-Designer-MoodCook" class="btn">Kunjungi Proyek</a>
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="Screenshot 2025-10-28 181123.png">
+                    </div>
+                    <div class="project-info">
+                        <h3>Website Perpustakaan</h3>
+                        <p>Backend peminjaman buku di perpustakaan untuk memudahkan peminjaman dan pengembalian secara online.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Express.js</span>
+                        </div>
+                        <a href="https://github.com/keyzavexiaunzila9-sketch" class="btn">Kunjungi Proyek</a>
+                    </div>
+                </div>
+
+                <!-- Proyek 4 -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="Screenshot 2025-10-28 181417.png">
+                    </div>
+                    <div class="project-info">
+                        <h3>To Do List Tugas </h3>
+                        <p>Website To Do List untuk membantu siswa dalam mengatur jadwal tugas.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="https://keyzavexiaunzila9-sketch.github.io/todolist--website/" class="btn">Kunjungi Proyek</a>
+                    </div>
+                </div>
+
+                <!-- Proyek 5 -->
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="Screenshot 2025-10-28 185552.png">
+                    </div>
+                    <div class="project-info">
+                        <h3>MoodCook Website</h3>
+                        <p>Website resep makanan dan rekomendasi makanan sesuai mood.</p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="https://keyzavexiaunzila9-sketch.github.io/MoodCook-Website/" class="btn">Kunjungi Proyek</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keahlian Saya</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Frontend Development</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag"><i class="fab fa-html5 skill-icon"></i> HTML</span>
+                        <span class="skill-tag"><i class="fab fa-css3-alt skill-icon"></i> CSS</span>
+                        <span class="skill-tag"><i class="fab fa-js-square skill-icon"></i> JavaScript</span>
+                        <span class="skill-tag"><i class="fab fa-bootstrap skill-icon"></i> Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend Development</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag"><i class="fab fa-java skill-icon"></i> Java</span>
+                        <span class="skill-tag"><i class="fas fa-database skill-icon"></i> MySQL</span>
+                        <span class="skill-tag"><i class="fas fa-server skill-icon"></i> MongoDB</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>UI/UX Design</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag"><i class="fab fa-figma skill-icon"></i> Figma</span>
+                        <span class="skill-tag"><i class="fab fa-canva skill-icon"></i> Canva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div>
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1j9HdzOFjCOskFh3k62HYo2UNswDzvHaD/view?usp=sharing" role="button">Lihat CV Saya</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/keyzavexiaunzila9-sketch"><i class="fab fa-github"></i></a>
+                <a href="https://www.behance.net/gallery/235393919/UI-UX-Designer-MoodCook"><i class="fab fa-behance"></i></a>
+                <a href="https://www.instagram.com/kyzavxia/"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const scrollSections = document.querySelectorAll('section');
+
+        const elementInViewAdvanced = (el, offset = 0) => {
+            const top = el.getBoundingClientRect().top;
+            return top <= (window.innerHeight - offset);
+        };
+
+        const revealScrollElement = (el) => {
+            el.classList.add('visible');
+        };
+
+        const hideScrollElementAdvanced = (el) => {
+            el.classList.remove('visible');
+        };
+
+        const scrollAnimationHandler = () => {
+            scrollSections.forEach(el => {
+                if (elementInViewAdvanced(el, 150)) {
+                    revealScrollElement(el);
+                } else {
+                    hideScrollElementAdvanced(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', scrollAnimationHandler);
+        window.addEventListener('load', scrollAnimationHandler);
+
+        // Tambahkan class scroll-animate ke semua section otomatis
+        scrollSections.forEach(el => el.classList.add('scroll-animate'));
+    </script>
+</body>
+</html>
